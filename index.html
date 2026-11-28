@@ -1,63 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"> <!-- Added user-scalable=yes for zoom accessibility -->
-    <title>Home - My Website</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kiana Peiro Ahmady Langeroudy — Petroleum Engineer (Reservoir) × Computer Engineer</title>
+<meta name="description" content="Dual-degree engineer at Amirkabir University of Technology — AI/ML for subsurface applications, fracture network modeling, physics-informed methods. Portfolio of 25+ repositories across petroleum engineering and computer engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛢️</text></svg>">
 </head>
 <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a> <!-- Added skip link for keyboard navigation -->
-    <header>
-        <nav>
-            <a href="index.html" class="active">Homepage</a>
-            <a href="projects.html">Projects</a>
-            <a href="experiences.html">Experiences</a>
-            <a href="contact.html">Contact Me</a>
-        </nav>
-    </header>
-    <main id="main-content"> <!-- Added id for skip link target -->
-        <div class="hero">
-            <div class="hero-image">
-                <img src="Pictures/Intro.JPG" alt="A character coding on a computer"> <!-- Updated alt text for better descriptiveness -->
-            </div>
-            <div class="hero-text">
-                <h1>Code with Passion, Build with Purpose</h1>
-                <p>Hello, World! I’m so excited to share my little corner of the internet with you! As a software engineer, I love creating solutions that sparkle and make a difference. From sleek apps to clever code, I’m all about bringing ideas to life. Let’s make something magical together!</p>
-            </div>
-        </div>
-        <div class="stats">
-            <div class="stat-card" id="projects">
-                <i class="fas fa-folder-open"></i>
-                <p>Number of Projects</p>
-                <span>0</span>
-            </div>
-            <div class="stat-card" id="hours">
-                <i class="fas fa-clock"></i>
-                <p>Hours Spent on Profession</p>
-                <span>0</span>
-            </div>
-            <div class="stat-card" id="visitors">
-                <i class="fas fa-users"></i>
-                <p>Number of Website Visitors</p>
-                <span>0</span>
-            </div>
-        </div>
-    </main>
-    <script>
-        function countUp(elementId, target) {
-            let count = 0;
-            const interval = setInterval(() => {
-                count++;
-                document.getElementById(elementId).querySelector('span').textContent = count;
-                if (count === target) clearInterval(interval);
-            }, 20);
-        }
-        countUp('projects', 10);
-        countUp('hours', 100);
-        countUp('visitors', 50);
-    </script>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<nav class="nav">
+  <a class="nav-name" href="#top">KIANA PEIRO AHMADY</a>
+  <div class="nav-links">
+    <a href="#works">Works</a>
+    <a href="#research">Research</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button id="hallucinate" class="hallu-btn" title="Toggle hallucination mode" aria-pressed="false">
+    <span class="hallu-dot"></span> HALLUCINATION&nbsp;MODE
+  </button>
+</nav>
+
+<header id="top" class="hero">
+  <h1 class="hero-name">KIANA<br>PEIRO&nbsp;AHMADY<br>LANGEROUDY</h1>
+  <div class="hero-side">
+    <p class="role-line"><span id="typed"></span><span class="caret">▌</span></p>
+    <p class="hero-meta">Amirkabir University of Technology<br>Tehran, Iran</p>
+    <p class="avail"><span class="avail-dot"></span>MSc candidate — open to research collaborations</p>
+  </div>
+  <div class="hero-strip">
+    <span>Amirkabir University of Technology</span>
+    <span>Scientific Reports <em>(Nature Portfolio)</em></span>
+    <span>SPE AUT Chapter</span>
+    <span>Iran National Elites Foundation</span>
+  </div>
+  <div class="scroll-hint">scroll ↓</div>
+</header>
+
+<main>
+<section class="featured" id="works">
+  <h2 class="sec-title">Featured Work <span class="sec-sub">— select recent and notable projects</span></h2>
+  <div class="featured-grid" id="featured"></div>
+</section>
+
+<section class="works" id="all-works">
+  <h2 class="sec-title">Works <span class="sec-sub">— take a scroll, stay a while</span></h2>
+  <p class="works-note">Every public repository, by discipline. <a href="https://github.com/kianapeiro?tab=repositories" target="_blank" rel="noopener">Full list on GitHub ↗</a></p>
+  <div id="works-groups"></div>
+</section>
+
+<section class="research" id="research">
+  <h2 class="sec-title">Research <span class="sec-sub">— publications & thesis</span></h2>
+  <ol class="pubs">
+    <li><strong>Enhanced intelligent approach for determination of crude oil viscosity at reservoir conditions</strong><br><span class="pub-meta"><em>Scientific Reports</em> (Nature Portfolio), Jan 2023 · first author · <a href="https://www.nature.com/articles/s41598-023-28770-2" target="_blank" rel="noopener">nature.com ↗</a></span></li>
+    <li><strong>Enhanced machine learning–ensemble method for estimation of oil formation volume factor at reservoir conditions</strong><br><span class="pub-meta"><em>Scientific Reports</em> (Nature Portfolio), Sep 2023 · second author · <a href="https://www.nature.com/articles/s41598-023-42469-4" target="_blank" rel="noopener">nature.com ↗</a></span></li>
+    <li><strong>Adopting a Residual-Energy-Based Approach to Calculate the Solubility Parameters of n-Alkanes</strong><br><span class="pub-meta"><em>Chemical Engineering and Technology</em>, Mar 2022 · third author · <a href="https://onlinelibrary.wiley.com/doi/10.1002/ceat.202100535" target="_blank" rel="noopener">Wiley ↗</a></span></li>
+    <li><strong>Review of RMR System Development Process and Practical Experiences of its Implementation</strong><br><span class="pub-meta"><em>Oil & Gas Exploration & Production Journal</em> (Iran), Dec 2022 · second author</span></li>
+  </ol>
+  <div class="thesis-note">
+    <p><strong>Current research</strong> — <em>Fracture Network Modeling through Petrophysical Data Integration and Deep/Reinforcement Learning Techniques</em> (combined MSc & BSc thesis): leakage-safe ML pipelines that predict natural fracture occurrence from conventional well logs, integrated with borehole-image, core, and mud-loss data into a stochastic discrete fracture network. Also: <strong>CLRM platform</strong> (university–industry) and <strong>physics-informed AI for LRPZ identification</strong>. <span class="private-tag">thesis & industry repositories private</span></p>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2 class="sec-title">About <span class="sec-sub">— the two-degrees map</span></h2>
+  <div class="about-grid">
+    <div class="edu">
+      <div class="edu-row"><span class="edu-when">2023 — now</span><div><strong>MSc — Petroleum Engineering (Reservoir)</strong><br>Amirkabir University of Technology · GPA 18.39/20 · distinction, 1st in cohort</div></div>
+      <div class="edu-row"><span class="edu-when">2021 — now</span><div><strong>BSc — Computer Engineering</strong> (dual degree)<br>Amirkabir University of Technology · GPA 17.09/20</div></div>
+      <div class="edu-row"><span class="edu-when">2019 — 2023</span><div><strong>BSc — Petroleum Engineering</strong><br>Amirkabir University of Technology · GPA 19.08/20</div></div>
+    </div>
+    <div class="xp">
+      <p><strong>Teaching Assistant</strong> — 9 courses across two departments (Reservoir Fluids · Reservoir Engineering · Production · Well Stimulation · Advanced Engineering Mathematics · C Programming · Applied Linear Algebra · Data Mining · IoT)</p>
+      <p><strong>Editor-in-Chief</strong> — Petroleum Engineering Scientific Association Journal (2025–)</p>
+      <p><strong>Intern</strong> — MAPSA Technology Center, AcidPro acid-stimulation simulation software (2024) · ICOFC Reservoir Systems Department (2022)</p>
+      <p><strong>Member</strong> — SPE AUT Chapter · Iran National Elites Foundation · Student Faculty Councils (Petroleum & Computer Engineering)</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="sec-title">Contact</h2>
+  <a class="contact-mail" href="mailto:kiana.peiro80@gmail.com">kiana.peiro80@gmail.com</a>
+  <div class="contact-links">
+    <a href="https://github.com/kianapeiro" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="mailto:kiana.peiro80@aut.ac.ir">kiana.peiro80@aut.ac.ir</a>
+    <a href="https://github.com/kianapeiro?tab=repositories" target="_blank" rel="noopener">All repositories ↗</a>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <span>© 2026 Kiana Peiro Ahmady Langeroudy</span>
+  <span>built with vanilla HTML · CSS · JS — no frameworks, no trackers</span>
+</footer>
+
+<script src="app.js"></script>
 </body>
 </html>
