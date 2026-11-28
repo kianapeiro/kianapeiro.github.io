@@ -17,9 +17,9 @@
 <nav class="nav">
   <a class="nav-name" href="#top">KIANA PEIRO AHMADY</a>
   <div class="nav-links">
-    <a href="#works">Works</a>
-    <a href="#research">Research</a>
     <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#works">Works</a>
     <a href="#contact">Contact</a>
   </div>
   <button id="hallucinate" class="hallu-btn" title="Toggle hallucination mode" aria-pressed="false">
@@ -40,49 +40,105 @@
     <span>SPE AUT Chapter</span>
     <span>Iran National Elites Foundation</span>
   </div>
-  <div class="scroll-hint">scroll ↓</div>
+  <a class="scroll-hint" href="#about">scroll to know me ↓</a>
 </header>
 
 <main>
-<section class="featured" id="works">
-  <h2 class="sec-title">Featured Work <span class="sec-sub">— select recent and notable projects</span></h2>
-  <div class="featured-grid" id="featured"></div>
-</section>
-
-<section class="works" id="all-works">
-  <h2 class="sec-title">Works <span class="sec-sub">— take a scroll, stay a while</span></h2>
-  <p class="works-note">Every public repository, by discipline. <a href="https://github.com/kianapeiro?tab=repositories" target="_blank" rel="noopener">Full list on GitHub ↗</a></p>
-  <div id="works-groups"></div>
-</section>
-
-<section class="research" id="research">
-  <h2 class="sec-title">Research <span class="sec-sub">— publications & thesis</span></h2>
-  <ol class="pubs">
-    <li><strong>Enhanced intelligent approach for determination of crude oil viscosity at reservoir conditions</strong><br><span class="pub-meta"><em>Scientific Reports</em> (Nature Portfolio), Jan 2023 · first author · <a href="https://www.nature.com/articles/s41598-023-28770-2" target="_blank" rel="noopener">nature.com ↗</a></span></li>
-    <li><strong>Enhanced machine learning–ensemble method for estimation of oil formation volume factor at reservoir conditions</strong><br><span class="pub-meta"><em>Scientific Reports</em> (Nature Portfolio), Sep 2023 · second author · <a href="https://www.nature.com/articles/s41598-023-42469-4" target="_blank" rel="noopener">nature.com ↗</a></span></li>
-    <li><strong>Adopting a Residual-Energy-Based Approach to Calculate the Solubility Parameters of n-Alkanes</strong><br><span class="pub-meta"><em>Chemical Engineering and Technology</em>, Mar 2022 · third author · <a href="https://onlinelibrary.wiley.com/doi/10.1002/ceat.202100535" target="_blank" rel="noopener">Wiley ↗</a></span></li>
-    <li><strong>Review of RMR System Development Process and Practical Experiences of its Implementation</strong><br><span class="pub-meta"><em>Oil & Gas Exploration & Production Journal</em> (Iran), Dec 2022 · second author</span></li>
-  </ol>
-  <div class="thesis-note">
-    <p><strong>Current research</strong> — <em>Fracture Network Modeling through Petrophysical Data Integration and Deep/Reinforcement Learning Techniques</em> (combined MSc & BSc thesis): leakage-safe ML pipelines that predict natural fracture occurrence from conventional well logs, integrated with borehole-image, core, and mud-loss data into a stochastic discrete fracture network. Also: <strong>CLRM platform</strong> (university–industry) and <strong>physics-informed AI for LRPZ identification</strong>. <span class="private-tag">thesis & industry repositories private</span></p>
-  </div>
-</section>
-
+<!-- ============ ABOUT (right after the scroll) ============ -->
 <section class="about" id="about">
-  <h2 class="sec-title">About <span class="sec-sub">— the two-degrees map</span></h2>
-  <div class="about-grid">
-    <div class="edu">
-      <div class="edu-row"><span class="edu-when">2023 — now</span><div><strong>MSc — Petroleum Engineering (Reservoir)</strong><br>Amirkabir University of Technology · GPA 18.39/20 · distinction, 1st in cohort</div></div>
-      <div class="edu-row"><span class="edu-when">2021 — now</span><div><strong>BSc — Computer Engineering</strong> (dual degree)<br>Amirkabir University of Technology · GPA 17.09/20</div></div>
-      <div class="edu-row"><span class="edu-when">2019 — 2023</span><div><strong>BSc — Petroleum Engineering</strong><br>Amirkabir University of Technology · GPA 19.08/20</div></div>
+  <h2 class="sec-title">About Me <span class="sec-sub">— two degrees, one mission</span></h2>
+
+  <div class="about-hero reveal">
+    <div class="avatar-wrap">
+      <img class="avatar" src="avatar_square.jpg" alt="Kiana pixel-art portrait">
+      <span class="avatar-ring"></span>
+      <span class="avatar-chip">🛢 + 💻</span>
     </div>
-    <div class="xp">
-      <p><strong>Teaching Assistant</strong> — 9 courses across two departments (Reservoir Fluids · Reservoir Engineering · Production · Well Stimulation · Advanced Engineering Mathematics · C Programming · Applied Linear Algebra · Data Mining · IoT)</p>
-      <p><strong>Editor-in-Chief</strong> — Petroleum Engineering Scientific Association Journal (2025–)</p>
-      <p><strong>Intern</strong> — MAPSA Technology Center, AcidPro acid-stimulation simulation software (2024) · ICOFC Reservoir Systems Department (2022)</p>
-      <p><strong>Member</strong> — SPE AUT Chapter · Iran National Elites Foundation · Student Faculty Councils (Petroleum & Computer Engineering)</p>
+    <div class="about-copy">
+      <p class="about-lead">I'm a <strong>petroleum reservoir engineer</strong> who codes and a <strong>computer engineer</strong> who thinks in pressure-volume-temperature. At <strong>Amirkabir University of Technology</strong> I turned that duality into research: teaching machines to <strong>find fractures hidden in well logs</strong>, building physics-informed AI for the subsurface, and simulating two-phase flow numerically when the simulators aren't enough.</p>
+      <p class="about-sub">Below the surface → through the code → into the model.</p>
+      <div class="counters" id="counters">
+        <div class="counter"><span class="num" data-to="30">0</span><span class="lbl">repositories</span></div>
+        <div class="counter"><span class="num" data-to="4">0</span><span class="lbl">publications</span></div>
+        <div class="counter"><span class="num" data-to="9">0</span><span class="lbl">courses TA'd</span></div>
+        <div class="counter"><span class="num" data-to="3">0</span><span class="lbl">degrees</span></div>
+      </div>
     </div>
   </div>
+
+  <div class="timeline reveal">
+    <div class="tl-row"><div class="tl-ico">🎓</div><div class="tl-body"><span class="tl-when">2023 — now</span><strong>MSc — Petroleum Engineering (Reservoir)</strong><p>Amirkabir UT · GPA 18.39/20 · distinction, 1st in cohort · thesis: fracture networks + deep/reinforcement learning</p></div></div>
+    <div class="tl-row"><div class="tl-ico">💻</div><div class="tl-body"><span class="tl-when">2021 — now</span><strong>BSc — Computer Engineering (dual degree)</strong><p>Amirkabir UT · GPA 17.09/20 · AI, systems, networks, embedded — all shipped to GitHub</p></div></div>
+    <div class="tl-row"><div class="tl-ico">🛢</div><div class="tl-body"><span class="tl-when">2019 — 2023</span><strong>BSc — Petroleum Engineering</strong><p>Amirkabir UT · GPA 19.08/20 · drilling, reservoirs, production, well logging, EOR</p></div></div>
+    <div class="tl-row"><div class="tl-ico">📰</div><div class="tl-body"><span class="tl-when">2025 — now</span><strong>Editor-in-Chief</strong><p>Petroleum Engineering Scientific Association Journal · + TA for 9 courses · SPE · Iran Elites Foundation</p></div></div>
+  </div>
+
+  <div class="skill-cloud reveal">
+    <div class="sk-group"><h4>🧠 AI / ML</h4><div><span>Deep Learning</span><span>Reinforcement Learning</span><span>Physics-Informed</span><span>XGBoost</span><span>CNNs</span></div></div>
+    <div class="sk-group"><h4>🛢 Subsurface</h4><div><span>ECLIPSE</span><span>PETREL</span><span>PVTSIM</span><span>PIPESIM</span><span>Geolog 8</span><span>Landmark COMPASS</span></div></div>
+    <div class="sk-group"><h4>💻 Software</h4><div><span>Python</span><span>C / C++</span><span>Java</span><span>MATLAB</span><span>x86 Assembly</span><span>Flask / Django</span><span>Docker</span></div></div>
+    <div class="sk-group"><h4>⚙ Hardware & Systems</h4><div><span>ROS / Gazebo</span><span>ESP32</span><span>Proteus</span><span>LTspice</span><span>Verilog / VHDL</span><span>Excel VBA</span></div></div>
+  </div>
+</section>
+
+<!-- ============ RESEARCH ============ -->
+<section class="research" id="research">
+  <h2 class="sec-title">Research <span class="sec-sub">— published & ongoing</span></h2>
+
+  <div class="pub-grid">
+    <article class="pub-card reveal pub-first">
+      <div class="pub-head"><span class="pub-badge first">FIRST AUTHOR</span><span class="pub-year">2023</span></div>
+      <div class="pub-ico">📄</div>
+      <h3>Enhanced intelligent approach for crude oil viscosity at reservoir conditions</h3>
+      <p class="pub-j">Scientific Reports · <em>Nature Portfolio</em></p>
+      <a class="pub-link" href="https://www.nature.com/articles/s41598-023-28770-2" target="_blank" rel="noopener">read on nature.com ↗</a>
+    </article>
+    <article class="pub-card reveal">
+      <div class="pub-head"><span class="pub-badge">SECOND AUTHOR</span><span class="pub-year">2023</span></div>
+      <div class="pub-ico">📈</div>
+      <h3>ML–ensemble method for oil formation volume factor estimation</h3>
+      <p class="pub-j">Scientific Reports · <em>Nature Portfolio</em></p>
+      <a class="pub-link" href="https://www.nature.com/articles/s41598-023-42469-4" target="_blank" rel="noopener">read on nature.com ↗</a>
+    </article>
+    <article class="pub-card reveal">
+      <div class="pub-head"><span class="pub-badge">THIRD AUTHOR</span><span class="pub-year">2022</span></div>
+      <div class="pub-ico">🧪</div>
+      <h3>Residual-energy approach to solubility parameters of n-alkanes</h3>
+      <p class="pub-j">Chemical Engineering and Technology · Wiley</p>
+      <a class="pub-link" href="https://onlinelibrary.wiley.com/doi/10.1002/ceat.202100535" target="_blank" rel="noopener">read on Wiley ↗</a>
+    </article>
+    <article class="pub-card reveal">
+      <div class="pub-head"><span class="pub-badge">SECOND AUTHOR</span><span class="pub-year">2022</span></div>
+      <div class="pub-ico">🛠</div>
+      <h3>Review of RMR system development process & field experiences</h3>
+      <p class="pub-j">Oil & Gas Exploration & Production Journal (Iran)</p>
+      <span class="pub-link muted">print journal</span>
+    </article>
+  </div>
+
+  <div class="thesis-card reveal">
+    <div class="thesis-left">
+      <span class="thesis-tag">CURRENT RESEARCH · COMBINED MSc & BSc THESIS</span>
+      <h3>Fracture Network Modeling through Petrophysical Data Integration and Deep/Reinforcement Learning</h3>
+      <p>Leakage-safe ML pipelines predicting natural fracture occurrence from conventional well logs — fused with borehole-image, core, and mud-loss data into a stochastic <strong>discrete fracture network (DFN)</strong>.</p>
+      <div class="thesis-flow">
+        <span>logs</span> → <span>features</span> → <span>XGBoost/TCN</span> → <span>P(fracture)</span> → <span>DFN</span>
+      </div>
+    </div>
+    <div class="thesis-side">
+      <div class="side-card"><strong>🏭 CLRM Platform</strong><p>closed-loop reservoir management — university–industry</p></div>
+      <div class="side-card"><strong>🔍 LRPZ AI</strong><p>physics-informed identification of low-resistivity pay zones</p></div>
+      <span class="private-tag">thesis & industry repositories kept private</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORKS (icon-rich, filterable) ============ -->
+<section class="works" id="works">
+  <h2 class="sec-title">Works <span class="sec-sub">— explore every repository</span></h2>
+  <p class="works-note">All public repositories by discipline — tap a filter, click a card to open it on GitHub. <a href="https://github.com/kianapeiro?tab=repositories" target="_blank" rel="noopener">Full list ↗</a></p>
+  <div class="filters" id="filters"></div>
+  <div class="wgrid" id="works-grid"></div>
 </section>
 
 <section class="contact" id="contact">

@@ -1,95 +1,94 @@
 /* Kiana Peiro Ahmady — portfolio. Vanilla JS, no dependencies. */
 
-/* ---------------- data ---------------- */
+/* ---------------- works data (icon, repo, desc, lang, dot color, category) ---------------- */
 const GH = "https://github.com/kianapeiro/";
+const CATS = ["All", "Petroleum", "AI & Data", "Systems", "Software"];
 
-const FEATURED = [
-  { t: "mytorch — NN framework from scratch", c: "Computational Intelligence", lang: "Python · NumPy",
-    d: "A mini deep-learning framework (tensor, layers, CNN, optimizers, losses) built from scratch — trained on WDBC and FER2013 facial-expression data, plus an evolutionary-algorithm Tetris agent.",
-    repo: "computational-intelligence-projects", badges: ["Python", "CNN", "Genetic Algorithm"] },
-  { t: "Two-phase flow numerical simulator", c: "Reservoir Modeling & Simulation", lang: "Python · NumPy",
-    d: "Numerical simulation of water–oil two-phase flow in porous media — pressure and saturation solvers with versioned notebooks, sensitivity runs, and ECLIPSE deck exercises.",
-    repo: "reservoir-modeling-homeworks", badges: ["NumPy", "Porous Media", "ECLIPSE"] },
-  { t: "TurtleBot3 maze solver", c: "Robotics", lang: "ROS · Python · Gazebo",
-    d: "A full ROS package: simulated maze world, launch pipeline, and navigation logic for an autonomous TurtleBot3 — plus multi-robot control and vision-based object tracking homeworks.",
-    repo: "robotics-course-projects", badges: ["ROS", "Gazebo", "Autonomy"] },
-  { t: "Petrophysical well-log evaluation", c: "Well Log Interpretation", lang: "Geolog 8",
-    d: "Complete petrophysical evaluation of two field wells — log QC, lithology cross-plots, VSH estimation and net-pay calculation from raw LAS data.",
-    repo: "well-log-interpretation-project", badges: ["Petrophysics", "LAS", "Net Pay"] },
-  { t: "ESP32 Modbus ↔ MQTT bridge", c: "Internet of Things", lang: "Embedded C++ · Arduino",
-    d: "Progressive IoT chain on ESP32: MQTT basics → Modbus RTU master/slave → a full gateway translating between industrial field devices and an MQTT broker.",
-    repo: "internet-of-things-esp32", badges: ["ESP32", "MQTT", "Modbus"] },
-  { t: "Listening-exam microservice", c: "Software Engineering", lang: "Django · Docker",
-    d: "A Django microservice for managing listening exams — audio upload, question banks, student records and filtering — deployed with Docker Compose.",
-    repo: "software-engineering-microservice", badges: ["Django", "Docker", "Microservice"] },
+const WORKS = [
+  // Petroleum — MSc
+  ["🛢", "reservoir-modeling-homeworks", "two-phase flow solvers · ECLIPSE decks · sensitivity runs", "Python", "#3572A5", "Petroleum"],
+  ["🔍", "advanced-formation-evaluation-project", "ML-based formation evaluation from well logs", "Jupyter", "#DA5B0B", "Petroleum"],
+  ["⛰", "fractured-reservoir-course-project", "enhanced-ROI well placement · Petrel dual-porosity model", "Petrel", "#f0883e", "Petroleum"],
+  ["🌡", "pvt-properties-correlations", "15-property PVT correlation study · PVTSim finals", "Excel", "#217346", "Petroleum"],
+  ["📚", "msc-petroleum-coursework", "production · petrophysics · geology · eng. math · TA handouts", "Python", "#3572A5", "Petroleum"],
+  ["🔒", "fracture-network-msc", "MSc thesis — fracture networks + deep/RL (private)", "Python", "#3572A5", "Petroleum", true],
+  // Petroleum — BSc
+  ["📉", "well-log-interpretation-project", "Geolog petrophysical evaluation of two wells", "Geolog 8", "#1A237E", "Petroleum"],
+  ["⛏", "drilling-engineering-coursework", "drilling lab reports · casing design · corrosion", "Reports", "#8b949e", "Petroleum"],
+  ["🏭", "reservoir-simulation-eclipse-petrel", "internship: ECLIPSE · Petrel · Excel VBA · 10 reports", "ECLIPSE", "#4B0082", "Petroleum"],
+  ["🧭", "well-planning-landmark-training", "directional planning with COMPASS/Wellplan", "Landmark", "#004B8D", "Petroleum"],
+  // AI & Data
+  ["🧠", "computational-intelligence-projects", "mytorch NN framework · FER2013 CNN · GA Tetris", "Python", "#3572A5", "AI & Data"],
+  ["♟", "ai-minor-projects", "search-algorithm game agent · Taxi-v3 DP/RL", "Python", "#3572A5", "AI & Data"],
+  // Systems & Low-level
+  ["🖥", "computer-architecture-labs", "VHDL basic computer: ALU · CU · memory", "VHDL", "#c9a2f7", "Systems"],
+  ["⚡", "logic-circuits-labs", "Verilog: adders · BCD counters · FSMs · registers", "Verilog", "#b2b8c9", "Systems"],
+  ["🔩", "microprocessors-projects", "Proteus/Arduino project · x86 assembly · labs", "Arduino", "#00979D", "Systems"],
+  ["📡", "internet-of-things-esp32", "MQTT · Modbus RTU · full bridge + TA lecture", "C++", "#f34b7d", "Systems"],
+  ["🐧", "operating-systems-lab", "C: schedulers · pipes · reader-writer", "C", "#555555", "Systems"],
+  ["🔌", "electric-circuits-labs", "LTspice design & simulation sessions", "LTspice", "#8B0000", "Systems"],
+  // Software & Algorithms
+  ["🌐", "software-engineering-microservice", "Django + Docker exam microservice", "Django", "#092E20", "Software"],
+  ["🤖", "robotics-course-projects", "TurtleBot3 ROS homeworks + maze final", "ROS", "#22314E", "Software"],
+  ["🧩", "algorithm-design-homeworks", "7 assignments of C++ solutions", "C++", "#f34b7d", "Software"],
+  ["➗", "applied-linear-algebra-homeworks", "NumPy/SciPy notebooks (TA'd course)", "Jupyter", "#DA5B0B", "Software"],
+  ["⌨", "c-programming-workshop", "13 weekly C assignments + extra sets (TA'd course)", "C", "#555555", "Software"],
+  ["🎨", "web-programming-projects", "Sudoku · weather app · early portfolio", "JavaScript", "#f1e05a", "Software"],
+  ["📶", "signals-and-systems-coursework", "homework solutions + digital radio project", "MATLAB", "#e16737", "Software"],
+  ["🔤", "theory-of-languages-projects", "regex→NFA · CFG→NPDA · Turing machines", "Python", "#3572A5", "Software"],
+  ["🎬", "multimedia-final-project", "Flask streaming catalog: DASH · HLS · CDN", "Python", "#3572A5", "Software"],
+  ["🖼", "multimedia-minor-projects", "dithering · Huffman · RLE · OpenCV", "Jupyter", "#DA5B0B", "Software"],
+  ["🌐", "kianapeiro.github.io", "this website", "HTML/CSS/JS", "#e34c26", "Software"],
 ];
 
-const GROUPS = [
-  ["Petroleum Engineering — MSc", [
-    ["reservoir-modeling-homeworks", "two-phase flow solvers · ECLIPSE decks", "Python"],
-    ["advanced-formation-evaluation-project", "ML formation evaluation from logs", "Jupyter"],
-    ["fractured-reservoir-course-project", "enhanced-ROI well placement · Petrel model", "Petrel"],
-    ["pvt-properties-correlations", "15-property PVT correlation study · PVTSim", "Excel"],
-    ["msc-petroleum-coursework", "production · petrophysics · eng. math · TA handouts", "Python"],
-    ["fracture-network-msc", "MSc thesis — private", "Python · private"],
-  ]],
-  ["Petroleum Engineering — BSc", [
-    ["well-log-interpretation-project", "Geolog petrophysical evaluation of two wells", "Geolog 8"],
-    ["drilling-engineering-coursework", "drilling lab reports · casing design · corrosion", "Reports"],
-    ["reservoir-simulation-eclipse-petrel", "internship: ECLIPSE · Petrel · Excel VBA · 10 reports", "ECLIPSE"],
-    ["well-planning-landmark-training", "directional planning with COMPASS/Wellplan", "Landmark"],
-  ]],
-  ["AI & Data", [
-    ["computational-intelligence-projects", "mytorch · FER2013 CNN · GA Tetris", "Python"],
-    ["ai-minor-projects", "search-algorithm game · Taxi-v3 DP/RL", "Python"],
-  ]],
-  ["Systems & Low-level", [
-    ["computer-architecture-labs", "VHDL basic computer: ALU · CU · memory", "VHDL"],
-    ["logic-circuits-labs", "Verilog: adders · BCD · FSMs · registers", "Verilog"],
-    ["microprocessors-projects", "Proteus/Arduino project · x86 assembly · labs", "Arduino"],
-    ["internet-of-things-esp32", "MQTT · Modbus RTU · full bridge + TA lecture", "C++"],
-    ["operating-systems-lab", "C: schedulers · pipes · reader-writer", "C"],
-    ["electric-circuits-labs", "LTspice design & simulation sessions", "LTspice"],
-  ]],
-  ["Software & Algorithms", [
-    ["software-engineering-microservice", "Django + Docker exam microservice", "Django"],
-    ["robotics-course-projects", "TurtleBot3 ROS homeworks + maze final", "ROS"],
-    ["algorithm-design-homeworks", "7 assignments of C++ solutions", "C++"],
-    ["applied-linear-algebra-homeworks", "NumPy/SciPy notebooks (TA'd course)", "Jupyter"],
-    ["c-programming-workshop", "13 weekly C assignments + sets (TA'd course)", "C"],
-    ["web-programming-projects", "Sudoku · weather app · early portfolio", "JavaScript"],
-    ["signals-and-systems-coursework", "homework solutions + digital radio project", "MATLAB"],
-    ["theory-of-languages-projects", "regex→NFA · CFG→NPDA · Turing machines", "Python"],
-    ["multimedia-final-project", "Flask streaming catalog: DASH · HLS · CDN", "Python"],
-    ["multimedia-minor-projects", "dithering · Huffman · RLE · OpenCV", "Jupyter"],
-    ["kianapeiro.github.io", "this website", "HTML/CSS/JS"],
-  ]],
-];
-
-/* ---------------- render ---------------- */
+/* ---------------- render works + filters ---------------- */
 const $ = (s) => document.querySelector(s);
+const cardHTML = ([ico, repo, desc, lang, dot, cat, locked]) => {
+  const inner = `
+    <div class="wico">${ico}</div>
+    <strong>${repo}</strong>
+    <span class="wdesc">${desc}</span>
+    <span class="wmeta"><span class="wdot" style="background:${dot}"></span>${lang}${locked ? " · private" : ""}</span>`;
+  return locked
+    ? `<div class="wcard locked" title="private repository">${inner}</div>`
+    : `<a class="wcard reveal" href="${GH}${repo}" target="_blank" rel="noopener" data-cat="${cat}">${inner}</a>`;
+};
 
-$("#featured").innerHTML = FEATURED.map(f => `
-  <article class="fcard reveal">
-    <div class="fcard-top"><h3>${f.t}</h3><span class="fclient">${f.c}</span></div>
-    <p>${f.d}</p>
-    <div class="fbadges">${f.badges.map(b => `<span>${b}</span>`).join("")}</div>
-    <a class="flink" href="${GH}${f.repo}" target="_blank" rel="noopener">open repository ↗</a>
-  </article>`).join("");
+$("#works-grid").innerHTML = WORKS.map(cardHTML).join("");
 
-$("#works-groups").innerHTML = GROUPS.map(([title, items]) => `
-  <div class="wgroup reveal">
-    <h3>${title}</h3>
-    <div class="wgrid">
-      ${items.map(([repo, desc, lang]) => {
-        const priv = (lang || "").includes("private");
-        const inner = `<strong>${repo}</strong><span>${desc}</span><span class="wlang">${lang}</span>`;
-        return priv
-          ? `<div class="wcard" style="opacity:.55;cursor:not-allowed">${inner}</div>`
-          : `<a class="wcard" href="${GH}${repo}" target="_blank" rel="noopener">${inner}</a>`;
-      }).join("")}
-    </div>
-  </div>`).join("");
+const counts = CATS.map(c => [c, c === "All" ? WORKS.length : WORKS.filter(w => w[5] === c).length]);
+$("#filters").innerHTML = counts.map(([c, n], i) =>
+  `<button class="chip${i === 0 ? " on" : ""}" data-cat="${c}">${c}<span class="n">${n}</span></button>`).join("");
+
+$("#filters").addEventListener("click", (e) => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === chip));
+  const cat = chip.dataset.cat;
+  document.querySelectorAll("#works-grid .wcard").forEach(card => {
+    const show = cat === "All" || card.dataset.cat === cat || card.classList.contains("locked");
+    card.classList.toggle("hidden", !show);
+    if (show) card.classList.add("in");
+  });
+});
+
+/* ---------------- counters (animated) ---------------- */
+const counterIO = new IntersectionObserver((es) => {
+  es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    counterIO.unobserve(e.target);
+    e.target.querySelectorAll(".num").forEach((num) => {
+      const to = +num.dataset.to;
+      const t0 = performance.now();
+      (function step(t) {
+        const k = Math.min(1, (t - t0) / 1200);
+        num.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(step);
+      })(t0);
+    });
+  });
+}, { threshold: 0.3 });
+counterIO.observe(document.getElementById("counters"));
 
 /* ---------------- typing ---------------- */
 const ROLES = [
@@ -99,7 +98,7 @@ const ROLES = [
   "Physics-informed methods for formation evaluation",
   "MSc @ Amirkabir University of Technology",
 ];
-const typedEl = $("#typed");
+const typedEl = document.getElementById("typed");
 let ri = 0, ci = 0, del = false;
 (function tick() {
   const word = ROLES[ri];
@@ -151,13 +150,11 @@ function frame(t) {
 
   for (const p of nodes) {
     if (hallucination) {
-      // flow-field warp: angle from a pseudo-noise grid, speed ramps up
       const gx = Math.floor((p.x / W) * 63), gy = Math.floor((p.y / H) * 47);
       const a = (flow[gy % 48]?.[gx % 64] ?? 0) * Math.PI * 1.7 + t * 0.0004;
       const sp = 1.9;
       p.vx = Math.cos(a) * sp; p.vy = Math.sin(a) * sp;
     }
-    // gentle mouse attraction in calm mode
     const dx = mouse.x - p.x, dy = mouse.y - p.y, d2 = dx * dx + dy * dy;
     if (!hallucination && d2 < 24000) { p.vx += dx * 0.000045; p.vy += dy * 0.000045; }
     p.x += p.vx; p.y += p.vy;
@@ -165,7 +162,6 @@ function frame(t) {
     if (p.y < 0 || p.y > H) p.vy *= -1;
     p.x = Math.max(0, Math.min(W, p.x)); p.y = Math.max(0, Math.min(H, p.y));
   }
-  // links
   for (let i = 0; i < nodes.length; i++) {
     for (let j = i + 1; j < nodes.length; j++) {
       const a = nodes[i], b = nodes[j];
@@ -178,7 +174,6 @@ function frame(t) {
       }
     }
   }
-  // nodes
   for (const p of nodes) {
     ctx.fillStyle = hallucination ? `hsla(${(hue + p.x * 0.25) % 360},90%,65%,.85)` : "rgba(88,166,255,.7)";
     ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (hallucination ? 1.5 : 1), 0, 6.283); ctx.fill();
