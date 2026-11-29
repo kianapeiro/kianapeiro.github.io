@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛢️</text></svg>">
 </head>
 <body>
@@ -19,9 +19,11 @@
   <div class="nav-links">
     <a href="#about">About</a>
     <a href="#research">Research</a>
+    <a href="#notes">Notes</a>
     <a href="#works">Works</a>
     <a href="#contact">Contact</a>
   </div>
+  <button id="theme-toggle" class="theme-btn" title="Toggle light / dark" aria-pressed="false">🌙</button>
   <button id="hallucinate" class="hallu-btn" title="Toggle hallucination mode" aria-pressed="false">
     <span class="hallu-dot"></span> HALLUCINATION&nbsp;MODE
   </button>
@@ -58,10 +60,10 @@
       <p class="about-lead">I'm a <strong>petroleum reservoir engineer</strong> who codes and a <strong>computer engineer</strong> who thinks in pressure-volume-temperature. At <strong>Amirkabir University of Technology</strong> I turned that duality into research: teaching machines to <strong>find fractures hidden in well logs</strong>, building physics-informed AI for the subsurface, and simulating two-phase flow numerically when the simulators aren't enough.</p>
       <p class="about-sub">Below the surface → through the code → into the model.</p>
       <div class="counters" id="counters">
-        <div class="counter"><span class="num" data-to="29">0</span><span class="lbl">repositories</span></div>
-        <div class="counter"><span class="num" data-to="4">0</span><span class="lbl">publications</span></div>
-        <div class="counter"><span class="num" data-to="9">0</span><span class="lbl">courses TA'd</span></div>
-        <div class="counter"><span class="num" data-to="3">0</span><span class="lbl">degrees</span></div>
+        <div class="counter"><span class="num" data-to="29">29</span><span class="lbl">repositories</span></div>
+        <div class="counter"><span class="num" data-to="4">4</span><span class="lbl">publications</span></div>
+        <div class="counter"><span class="num" data-to="9">9</span><span class="lbl">courses TA'd</span></div>
+        <div class="counter"><span class="num" data-to="3">3</span><span class="lbl">degrees</span></div>
       </div>
     </div>
   </div>
@@ -133,6 +135,28 @@
   </div>
 </section>
 
+<!-- ============ NOTES (technical write-ups) ============ -->
+<section class="notes" id="notes">
+  <h2 class="sec-title">Notes <span class="sec-sub">— short technical write-ups</span></h2>
+  <div class="notes-grid">
+    <article class="note-card reveal">
+      <div class="note-head"><span class="note-tag">BUILD LOG</span><span class="note-ico">🧠</span></div>
+      <h3>What building mytorch from scratch taught me</h3>
+      <p>Before trusting a framework, build one. For our Computational Intelligence course I implemented a mini PyTorch in pure NumPy — tensors, layers, activations, losses, optimizers — then CNN layers for FER2013 facial-expression recognition. The hard parts were never the math: weight-initialization choices silently decide whether a network trains, and a conv layer is easy until its backward pass has to be memory-honest. Shipping <a href="https://github.com/kianapeiro/computational-intelligence-projects" target="_blank" rel="noopener">mytorch publicly</a> forced a level of correctness that course submissions never demand.</p>
+    </article>
+    <article class="note-card reveal">
+      <div class="note-head"><span class="note-tag">RESEARCH</span><span class="note-ico">⛰</span></div>
+      <h3>Leakage-safe ML for fracture prediction</h3>
+      <p>Predicting natural fractures from conventional well logs sounds like a standard classification problem — until the labels betray you. Image-log interpretations, core descriptions and mud-loss records disagree, so we fuse them with a Dawid-Skene label model, then enforce a <strong>one-shot, hash-locked outer test</strong> that is never rerun. In subsurface ML, the discipline around labels and validation matters more than the model — our XGBoost/TCN pipeline only means something because the leakage controls do, and 243 automated tests keep it that way.</p>
+    </article>
+    <article class="note-card reveal">
+      <div class="note-head"><span class="note-tag">METHOD</span><span class="note-ico">🌡</span></div>
+      <h3>From PVT correlations to Scientific Reports</h3>
+      <p>Empirical PVT correlations — Glaso, Marhoun, Petrosky, Vázquez — each fit a region and an era of data. During my internship I compared fifteen of them property-by-property in Excel; later we replaced the correlation-selection problem with machine learning. The result became a <a href="https://www.nature.com/articles/s41598-023-28770-2" target="_blank" rel="noopener">first-author paper in Scientific Reports</a> on crude-oil viscosity: ML doesn't just outperform a correlation, it removes the guesswork of choosing one.</p>
+    </article>
+  </div>
+</section>
+
 <!-- ============ WORKS (icon-rich, filterable) ============ -->
 <section class="works" id="works">
   <h2 class="sec-title">Works <span class="sec-sub">— explore every repository</span></h2>
@@ -157,6 +181,6 @@
   <span>built with vanilla HTML · CSS · JS — no frameworks, no trackers</span>
 </footer>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

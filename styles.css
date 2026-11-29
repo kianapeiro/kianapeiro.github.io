@@ -1,6 +1,12 @@
 :root{
   --bg:#0b0f16; --ink:#e6edf3; --mut:#8b949e; --acc:#58a6ff; --amb:#f0883e;
   --line:rgba(230,237,243,.12); --card:rgba(230,237,243,.04);
+  --nav-a:rgba(11,15,22,.82); --nav-b:rgba(11,15,22,.55);
+}
+body.light{
+  --bg:#f6f8fa; --ink:#1f2328; --mut:#57606a; --acc:#0969da; --amb:#bc4c00;
+  --line:rgba(31,35,40,.16); --card:rgba(31,35,40,.045);
+  --nav-a:rgba(246,248,250,.85); --nav-b:rgba(246,248,250,.6);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -18,7 +24,7 @@ body.hallu #field{opacity:.95}
   position:fixed;top:0;left:0;right:0;z-index:50;
   display:flex;align-items:center;justify-content:space-between;
   padding:14px 28px;backdrop-filter:blur(12px);
-  background:linear-gradient(rgba(11,15,22,.82),rgba(11,15,22,.55));
+  background:linear-gradient(var(--nav-a),var(--nav-b));
   border-bottom:1px solid var(--line);
 }
 .nav-name{font-family:'Space Grotesk';font-weight:700;letter-spacing:.14em;font-size:.9rem;text-decoration:none}
@@ -26,6 +32,11 @@ body.hallu #field{opacity:.95}
 .nav-links{display:flex;gap:22px}
 .nav-links a{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--mut);transition:color .2s}
 .nav-links a:hover{color:var(--acc)}
+.theme-btn{
+  cursor:pointer;background:none;border:1px solid var(--line);border-radius:10px;
+  font-size:.95rem;padding:6px 10px;transition:all .2s;
+}
+.theme-btn:hover{border-color:var(--acc);transform:translateY(-1px)}
 .hallu-btn{
   display:flex;align-items:center;gap:8px;cursor:pointer;
   background:none;border:1px solid var(--line);border-radius:999px;
@@ -62,7 +73,15 @@ body.hallu .hallu-dot{background:var(--amb);box-shadow:0 0 10px var(--amb);anima
 }
 .hero-strip span{border-left:2px solid var(--amb);padding-left:10px}
 .hero-strip em{color:var(--ink);font-style:normal}
-.scroll-hint{margin-top:auto;padding-top:40px;color:var(--mut);font-size:.8rem;letter-spacing:.2em;text-decoration:none;width:fit-content}
+.scroll-hint{
+  margin-top:auto;padding-top:40px;width:fit-content;text-decoration:none;
+  color:var(--acc);font-family:'Space Grotesk';font-size:1rem;letter-spacing:.14em;
+  border:1px solid rgba(88,166,255,.45);border-radius:999px;padding:11px 24px;
+  animation:cta-bounce 2.4s ease-in-out infinite;transition:all .25s;
+}
+body.light .scroll-hint{border-color:rgba(9,105,218,.45)}
+.scroll-hint:hover{color:#fff;background:var(--acc);border-color:var(--acc);animation:none}
+@keyframes cta-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 .scroll-hint:hover{color:var(--acc)}
 
 main{position:relative;z-index:1}
@@ -89,7 +108,7 @@ section{max-width:1200px;margin:0 auto;padding:100px 28px}
 @keyframes spin{to{--a:360deg}}
 .avatar-chip{
   position:absolute;z-index:2;bottom:-14px;right:-10px;
-  background:#0b0f16;border:1px solid var(--line);border-radius:999px;
+  background:var(--bg);border:1px solid var(--line);border-radius:999px;
   padding:5px 13px;font-size:1rem;
 }
 .about-lead{font-size:1.05rem;color:var(--ink)}
@@ -171,9 +190,9 @@ section{max-width:1200px;margin:0 auto;padding:100px 28px}
   margin-top:16px;font-family:'Space Grotesk';font-size:.8rem;color:var(--acc);
   display:flex;flex-wrap:wrap;gap:8px;align-items:center;
 }
-.thesis-flow span{border:1px solid rgba(88,166,255,.35);border-radius:8px;padding:4px 12px;background:rgba(11,15,22,.5)}
+.thesis-flow span{border:1px solid rgba(88,166,255,.35);border-radius:8px;padding:4px 12px;background:var(--bg)}
 .thesis-side{display:flex;flex-direction:column;gap:12px;justify-content:center}
-.side-card{border:1px solid var(--line);border-radius:12px;background:rgba(11,15,22,.45);padding:14px 16px}
+.side-card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px}
 .side-card strong{font-family:'Space Grotesk';font-size:.9rem}
 .side-card p{color:var(--mut);font-size:.8rem}
 .private-tag{color:var(--amb);font-size:.72rem;border:1px dashed rgba(240,136,62,.5);border-radius:999px;padding:3px 12px;width:fit-content}
@@ -233,6 +252,27 @@ section{max-width:1200px;margin:0 auto;padding:100px 28px}
 
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
+
+
+/* ---------------- NOTES ---------------- */
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:40px}
+.note-card{
+  border:1px solid var(--line);border-radius:16px;background:var(--card);
+  padding:24px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.note-card::before{
+  content:'';position:absolute;inset:0 auto 0 0;width:3px;
+  background:linear-gradient(var(--amb),var(--acc));opacity:0;transition:opacity .25s;
+}
+.note-card:hover{transform:translateY(-5px);border-color:var(--acc);box-shadow:0 10px 34px rgba(9,105,218,.1)}
+.note-card:hover::before{opacity:1}
+.note-head{display:flex;justify-content:space-between;align-items:center}
+.note-tag{font-size:.62rem;letter-spacing:.16em;color:var(--amb);border:1px dashed rgba(240,136,62,.5);border-radius:999px;padding:3px 12px}
+.note-ico{font-size:1.5rem}
+.note-card h3{font-family:'Space Grotesk';font-size:1.08rem;line-height:1.35}
+.note-card p{color:var(--mut);font-size:.9rem}
+.note-card p a{color:var(--acc)}
 
 @media(max-width:860px){
   .about-hero{grid-template-columns:1fr;gap:28px}

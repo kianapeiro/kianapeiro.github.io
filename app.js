@@ -120,6 +120,7 @@ const cv = document.getElementById("field");
 const ctx = cv.getContext("2d");
 let W, H, nodes = [], hallucination = false, mouse = { x: -9e3, y: -9e3 };
 let hue = 200, flow = [];
+let light = false;
 
 function resize() {
   W = cv.width = innerWidth; H = cv.height = innerHeight;
@@ -168,14 +169,15 @@ function frame(t) {
       const dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
       if (d < linkDist) {
         const alpha = (1 - d / linkDist) * (hallucination ? 0.34 : 0.15);
-        ctx.strokeStyle = hallucination ? `hsla(${(hue + d * 0.4) % 360},85%,62%,${alpha})` : `rgba(88,166,255,${alpha})`;
+        const calm = light ? `rgba(9,105,218,${alpha})` : `rgba(88,166,255,${alpha})`;
+        ctx.strokeStyle = hallucination ? `hsla(${(hue + d * 0.4) % 360},85%,62%,${alpha})` : calm;
         ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       }
     }
   }
   for (const p of nodes) {
-    ctx.fillStyle = hallucination ? `hsla(${(hue + p.x * 0.25) % 360},90%,65%,.85)` : "rgba(88,166,255,.7)";
+    ctx.fillStyle = hallucination ? `hsla(${(hue + p.x * 0.25) % 360},90%,65%,.85)` : (light ? "rgba(9,105,218,.75)" : "rgba(88,166,255,.7)");
     ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (hallucination ? 1.5 : 1), 0, 6.283); ctx.fill();
   }
   requestAnimationFrame(frame);
@@ -189,3 +191,20 @@ btn.addEventListener("click", () => {
   document.body.classList.toggle("hallu", hallucination);
   btn.setAttribute("aria-pressed", String(hallucination));
 });
+
+/* ---------------- light / dark theme toggle ---------------- */
+const tbtn = document.getElementById("theme-toggle");
+function applyTheme(l) {
+  light = l;
+  document.body.classList.toggle("light", l);
+  tbtn.textContent = l ? "☀️" : "🌙";
+  tbtn.setAttribute("aria-pressed", String(l));
+}
+let savedTheme = null;
+try { savedTheme = localStorage.getItem("theme"); } catch { /* storage blocked */ }
+if (savedTheme === "light" || (savedTheme !== "dark" && matchMedia("(prefers-color-scheme: light)").matches)) applyTheme(true);
+tbtn.addEventListener("click", () => {
+  applyTheme(!light);
+  try { localStorage.setItem("theme", light ? "light" : "dark"); } catch { /* ignore */ }
+});
+
