@@ -37,7 +37,6 @@ body.hallu #field{opacity:.95}
 body.hallu .hallu-btn{border-color:var(--amb);color:var(--amb)}
 body.hallu .hallu-dot{background:var(--amb);box-shadow:0 0 10px var(--amb);animation:pulse 1.2s infinite}
 @keyframes pulse{50%{transform:scale(1.6)}}
-50%{transform:translateY(-10px)}}
 
 .hero{
   position:relative;z-index:1;min-height:92vh;
