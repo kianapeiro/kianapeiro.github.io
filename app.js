@@ -90,6 +90,67 @@ const counterIO = new IntersectionObserver((es) => {
 }, { threshold: 0.3 });
 counterIO.observe(document.getElementById("counters"));
 
+/* ---------------- pixel kitten (drawn cell-by-cell) ---------------- */
+(function kitten() {
+  const W = 17, H = 16;
+  const g = Array.from({ length: H }, () => Array(W).fill("."));
+  const put = (x, y, c) => { if (y >= 0 && y < H && x >= 0 && x < W) g[y][x] = c; };
+  const rect = (x0, y0, x1, y1, c) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) put(x, y, c); };
+
+  const O = "#f5a75c";  // fur
+  const P = "#ff9eb0";  // pink (inner ear, nose, blush)
+  const Wm = "#fdf4e3"; // cream muzzle
+  const E = "#2b2118";  // eyes / mouth
+  const B = "#ff7aa2";  // bow
+  const D = "#e2467e";  // bow knot
+  const Gl = "#ffffff"; // eye glint
+
+  // head
+  rect(3, 6, 13, 6, O);
+  rect(1, 7, 15, 13, O);
+  rect(2, 14, 14, 14, O);
+  // ears — tall triangles with pink inner
+  rect(2, 2, 3, 2, O);
+  rect(1, 3, 4, 3, O); put(2, 3, P); put(3, 3, P);
+  rect(1, 4, 5, 4, O); put(2, 4, P); put(3, 4, P);
+  rect(1, 5, 5, 5, O);
+  rect(13, 2, 14, 2, O);
+  rect(12, 3, 15, 3, O); put(13, 3, P); put(14, 3, P);
+  rect(11, 4, 15, 4, O); put(13, 4, P); put(14, 4, P);
+  rect(11, 5, 15, 5, O);
+  // bow — two loops + knot, dark outline row
+  rect(4, 0, 7, 0, B);   rect(9, 0, 12, 0, B);
+  rect(3, 1, 7, 2, B);   rect(9, 1, 13, 2, B);
+  put(8, 0, D);
+  rect(8, 1, 8, 4, D);   rect(9, 1, 9, 4, D);
+  rect(4, 3, 4, 4, B);   rect(12, 3, 13, 4, B);
+  put(4, 2, D); put(12, 2, D); put(7, 3, D); put(9, 3, D);
+  // muzzle
+  rect(6, 11, 10, 11, Wm);
+  rect(5, 12, 11, 13, Wm);
+  rect(6, 14, 10, 14, Wm);
+  // eyes (2 wide, 2 tall) + glints
+  rect(4, 9, 5, 10, E); rect(11, 9, 12, 10, E);
+  put(5, 9, Gl); put(12, 9, Gl);
+  // nose + w-mouth
+  rect(8, 11, 9, 11, P);
+  put(7, 12, E); put(9, 12, E); put(8, 13, E);
+  // blush + whiskers
+  rect(2, 10, 3, 10, P); rect(13, 10, 14, 10, P);
+  put(0, 10, Wm); put(16, 10, Wm); put(0, 12, Wm); put(16, 12, Wm);
+
+  const PAL = { O, P, W: Wm, E, B, D, G: Gl };
+  const px = 9;
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W * px} ${H * px}" shape-rendering="crispEdges" style="width:100%;image-rendering:pixelated">`;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const c = g[y][x];
+    if (c !== ".") svg += `<rect x="${x * px}" y="${y * px}" width="${px}" height="${px}" fill="${PAL[c] || c}"/>`;
+  }
+  svg += "</svg>";
+  const host = document.getElementById("kitten");
+  if (host) host.innerHTML = svg;
+})();
+
 /* ---------------- typing ---------------- */
 const ROLES = [
   "Petroleum Engineer (Reservoir) × Computer Engineer",

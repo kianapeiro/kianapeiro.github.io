@@ -38,6 +38,13 @@ body.hallu .hallu-btn{border-color:var(--amb);color:var(--amb)}
 body.hallu .hallu-dot{background:var(--amb);box-shadow:0 0 10px var(--amb);animation:pulse 1.2s infinite}
 @keyframes pulse{50%{transform:scale(1.6)}}
 
+.kitten-wrap{
+  width:170px;margin:0 auto 14px;
+  animation:bob 3.2s ease-in-out infinite;
+  filter:drop-shadow(0 6px 18px rgba(240,136,62,.35));
+}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
 .hero{
   position:relative;z-index:1;min-height:92vh;
   display:flex;flex-direction:column;justify-content:center;
